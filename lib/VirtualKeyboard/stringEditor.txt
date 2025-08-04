@@ -1,0 +1,46 @@
+#include <Virtual_Keyboard.hpp>
+
+
+template <typename T>
+void Virtual_Keyboard<T>::stringEditor( void ){
+
+    const auto BACKUP_CURSOR_X = cursor.x; // Needed to be restore after stringEditor is finished
+
+    const auto& cursor
+
+    const auto STRING_LENGTH = string.length();
+
+    do{
+
+
+    //Cursor limit
+    auto cursorLimit = [&](){
+
+        if ( cursor.getColumn() < 0 )             cursor = STRING_LENGTH;
+
+        if ( cursor.getColumn() > STRING_LENGTH ) cursor = 0;
+    }
+
+    //Cursor movement
+    auto editor = [&](){
+        if ( selected )
+        selected = false;
+
+        const auto column = cursor.getColumn();
+
+        string.remove( column, 1 ); // only one character (that was in box)
+        //TOIDO::P{ENSARL LOGICA DE ADD Y REMOVE COMO SERIA AAAAAAAAAAAAAAA}
+
+
+    }
+    
+
+
+    
+    
+    } while( !stringEditorFlag )
+
+    cursor.x = BACKUP_CURSOR_X
+
+
+}

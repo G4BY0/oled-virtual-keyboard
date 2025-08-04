@@ -1,0 +1,20 @@
+{
+  "name": "Virtual_Keyboard",
+  "version": "1.0.0",
+  "description": "A virtual keyboard interface for OLED and buttons on Arduino/PlatformIO.",
+  "keywords": ["keyboard", "oled", "interface", "ui"],
+  "authors": [
+    {
+      "name": "G4BY",
+      "email": "G4BY0@users.noreply.github.com",
+      "url": "https://github.com/G4BY0",
+      "maintainer": true
+    }
+  ],
+  "license": "MIT",
+  "frameworks": ["arduino"],
+  "platforms": ["atmelavr", "espressif32", "espressif8266"],
+  "build": {
+    "srcFilter": "+<*>"
+  }
+}

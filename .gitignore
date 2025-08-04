@@ -1,0 +1,16 @@
+# Ignorar todo por defecto
+/*
+
+# Permitir solo esta ruta
+!lib/
+!lib/VirtualKeyboard/
+!lib/VirtualKeyboard/**
+
+# Ignorar explícitamente TODO lo demás en lib
+lib/*
+!lib/VirtualKeyboard/
+!lib/VirtualKeyboard/**
+
+# (opcional) permitir .gitignore y LICENSE
+!.gitignore
+!LICENSE
