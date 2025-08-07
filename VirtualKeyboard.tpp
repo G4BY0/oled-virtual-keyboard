@@ -154,7 +154,7 @@ void VirtualKeyboard<T>::drawUILayout( void ) {
     display.setCursor(1, 45);
     display.println(F("J K L M N O P Q R"));
     display.setCursor(1, 55);
-    display.println(F("S T U V W X Y Z _"));
+    display.println(F("S T U V W X Y Z  "));
   }
   if (letters == false) {
     display.setCursor(1, 35);
@@ -471,15 +471,26 @@ void VirtualKeyboard<T>::drawVerticalBar( const uint64_t positionBar ) {
   // Set up for Writing in first row (`<` and not `<=` because the user need to know that the next character will be written in the next row)
   if (stringLength < MAX_CHAR_TO_SHOW_PER_ROW ) {        
 
-    x = ( string.length() * charSizeX ) + 1;
+    x = ( stringLength * charSizeX ) + 1;
 
     y = 0;                                // Lower `y` coordinate pixel to draw the beggining of vertical bar
 
   }
   // Set up for Writing in second row
-  else {                                                  
-    
+  else if(stringLength < MAX_CHAR_TO_SHOW_PER_ROW * 2){                                              
+
     x =  charSizeX * ( string.length() - MAX_CHAR_TO_SHOW_PER_ROW ) + 1;
+
+    y = pixelsforBar + charSizeY;          // Lower `y` coordinate pixel to draw the beggining of vertical bar
+
+  }
+  // When buffer is too large for the second row
+  else{
+
+    //Limit of coordenates for vertical Bar
+    const uint16_t maxPositionBar = MAX_CHAR_TO_SHOW_PER_ROW;
+
+    x = charSizeX * maxPositionBar;
 
     y = pixelsforBar + charSizeY;          // Lower `y` coordinate pixel to draw the beggining of vertical bar
 
@@ -520,41 +531,49 @@ void VirtualKeyboard<T>::init( void ){
 template <typename T>
 void VirtualKeyboard<T>::drawStringBuffer( void ){
 
-  //TODO: CHECKEAR ESTA LOGICA, LA IDEA ES QUE SE VEA HASTA LOS CARACTERES FINALES SI SUPERA ESTA CANTIDADD
   const auto stringLength = string.length();
 
-  display.setCursor(0, 0);
+  String showString;
 
-  if ( stringLength < MAX_CHAR_TO_SHOW_PER_ROW * 2 ) { // Draws up to 2 completed Rows
+  // Start writing in first row (also display moves cursor to next rows if it's too large)
+  display.setCursor( 0, 0 ); 
 
-    
-    display.println( string );
+  if ( stringLength < MAX_CHAR_TO_SHOW_PER_ROW ) {        // Draws up to first completed row
 
-  } else {                                    // Draws last chars of string with `...` appended in the string showed
+    showString = string;
+
+  } 
+  else if ( stringLength < MAX_CHAR_TO_SHOW_PER_ROW*2 ){  // string unlocks to write in second row.
+
+    showString = string;
+
+
+  }
+  else {                                                  // Draws last chars of string with `...` appended in the string showed (when second row is too short to show buffered string)
 
     // Used for substraction face right down this lines
-    const auto finalCharPosition = stringLength;
-    const auto initialCharPosition = stringLength - MAX_CHAR_TO_SHOW_PER_ROW;
+    const auto finalCharPosition    = stringLength;
+    const auto initialCharPosition  = stringLength - MAX_CHAR_TO_SHOW_PER_ROW * 2;
     
     
     // First, substract from buffer
-    String substractedToShow = string.substring( initialCharPosition , finalCharPosition );
+    showString = string.substring( initialCharPosition , finalCharPosition );
     
     // Second, remove first 3 chars to place for: `...` (Its used to show that is longer than before)
-    substractedToShow.remove( 0, 3 ); //First 3 chars removes to place for: `...` (Its used to show that is longer than before)
+    showString.remove( 0, 3 ); //First 3 chars removes to place for: `...` (Its used to show that is longer than before)
 
-    // Third, add `...`
-    substractedToShow = "..." + substractedToShow;
-
-    // Print that in display
-    display.println( substractedToShow );
+    // Third, add `...` in the beggining
+    showString = "..." + showString;
     
-      
+
   }
 
+    // Print that in display
+    display.print( showString );
+
   //Shows how many characters the string has. (IN NUMBERS)
-  display.setCursor(0, 23);
-  display.println(stringLength);
+  display.setCursor( 0, 23 );
+  display.println( stringLength );
  
   
 }
