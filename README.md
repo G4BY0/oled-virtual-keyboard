@@ -74,17 +74,6 @@ See the `examples/` directory for working demos on supported boards.
 
 
 
-## 🎥 Demo
-
-You can include a GIF or `.mp4` preview here to demonstrate how the keyboard works in action.
-
-```bash
-📂 docs/demo.gif
-
-```
-
-
-
 ## 🤝 Contributions
 
 Feel free to contribute with suggestions, improvements, or bug fixes via pull requests or issues.
