@@ -1,6 +1,6 @@
 {
   "name": "Virtual_Keyboard",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "A virtual keyboard interface for OLED and user managed-buttons.",
   "keywords": ["keyboard", "oled", "interface", "ui"],
   "homepage": "https://github.com/G4BY0/oled-virtual-keyboard",
