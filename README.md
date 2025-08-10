@@ -21,10 +21,41 @@
 ---
 
 
+## 🎛️ Button Configuration / Custom Input Handling
+
+This virtual keyboard is designed so you can control navigation and selection **via user-defined functions** that return `true` when the corresponding button is pressed.
+
+In other words, **physical buttons are just one example implementation**: you can define these functions to read input from physical buttons, joysticks, pads, or any other digital input method.
+
+For example, in the included example, each button is tied to a function like this:
+
+```cpp
+bool read_button_UP()   { return !digitalRead(PIN::BUTTON::UP); }
+bool read_button_DOWN() { return !digitalRead(PIN::BUTTON::DOWN); }
+bool read_button_LEFT() { return !digitalRead(PIN::BUTTON::LEFT); }
+bool read_button_RIGHT(){ return !digitalRead(PIN::BUTTON::RIGHT); }
+bool read_button_ENTER(){ return !digitalRead(PIN::BUTTON::ENTER); }
+bool read_button_BACK() { return !digitalRead(PIN::BUTTON::BACK); }
+```
+
+These functions are then used to create `Key` objects that handle button logic and debounce:
+
+```cpp
+Key up    (Key::UP,     read_button_UP,     DEBOUNCE_TIME);
+Key down  (Key::DOWN,   read_button_DOWN,   DEBOUNCE_TIME);
+Key left  (Key::LEFT,   read_button_LEFT,   DEBOUNCE_TIME);
+Key right (Key::RIGHT,  read_button_RIGHT,  DEBOUNCE_TIME);
+Key enter (Key::ENTER,  read_button_ENTER,  DEBOUNCE_TIME);
+Key back  (Key::BACK,   read_button_BACK,   DEBOUNCE_TIME);
+```
+
+
 ## 🔧 Features
 
-- Full virtual QWERTY-like keyboard rendered on OLED
-- Navigation using physical buttons (up/down/left/right/select/back)
+- Full light virtual keyboard rendered on OLED
+- Navigation and selection buttons are **fully configurable by the user** via custom functions  
+- Physical buttons are used in examples, but you can adapt input handling to joysticks, pads, or any digital input  
+- Debounce logic is integrated and customizable per button
 - Back button is only used for cancel writing
 - OLED display support via Adafruit GFX (SSD1306, SH110X, etc.)
 - Works with Arduino `String` or (planned) stack-based buffer
@@ -62,7 +93,7 @@ This library currently supports two memory handling modes:
 
 
 
-> \* Limited by RAM when using `String`. Buffer overflow may occur if excessive input is entered.
+> \* Limited by RAM when using `String`. Buffer overflow may occur if excessive input is entered without setting a `MAXIMUM_CHARACTERS` parameter of `VirtualKeyboard` Class.
 
 ---
 

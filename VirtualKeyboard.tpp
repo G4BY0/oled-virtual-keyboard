@@ -119,8 +119,6 @@ void VirtualKeyboard<T>::drawUI(void)
   drawStringBuffer();    // Shows about the current string
   drawQuantityOfChars(); // Shows about the quantity of chars (without '\0')
 
-  Serial.println(isFulled());
-
   if (isFulled())
   { // Check about if buffer is fulled or not
     drawBufferisFulled();
