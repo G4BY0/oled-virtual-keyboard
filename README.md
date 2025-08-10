@@ -1,11 +1,3 @@
-## 🔧🔧 UNDER DEVELOPMENT NOW ⚠️⚠️
-This library is not current finished yet!!!
-
-
-<p align="center">
-  <img src="./docs/demo.gif" alt="Virtual Keyboard Demo" width="320"/>
-</p>
-
 <h1 align="center">🧰 Virtual Keyboard for OLED Displays</h1>
 
 <p align="center">
@@ -15,17 +7,25 @@ This library is not current finished yet!!!
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Arduino-blue" alt="Platform Badge"/>
-  <img src="https://img.shields.io/github/license/G4BY0/oled_virtual_keyboard" alt="License Badge"/>
-  <img src="https://img.shields.io/github/v/release/G4BY0/oled_virtual_keyboard?include_prereleases" alt="Version Badge"/>
-  <img src="https://img.shields.io/github/issues/G4BY0/oled_virtual_keyboard" alt="Open Issues"/>
+  <img src="https://img.shields.io/github/license/G4BY0/oled-virtual-keyboard" alt="License Badge"/>
+  <img src="https://img.shields.io/github/v/release/G4BY0/oled-virtual-keyboard?include_prereleases" alt="Version Badge"/>
+  <img src="https://img.shields.io/github/issues/G4BY0/oled-virtual-keyboard" alt="Open Issues"/>
 </p>
 
 ---
 
+<p align="center">
+  <img src="demo/demo.gif" alt="Virtual Keyboard Demo" width="800"/>
+</p>
+
+---
+
+
 ## 🔧 Features
 
 - Full virtual QWERTY-like keyboard rendered on OLED
-- Navigation using physical buttons (up/down/left/right/select)
+- Navigation using physical buttons (up/down/left/right/select/back)
+- Back button is only used for cancel writing
 - OLED display support via Adafruit GFX (SSD1306, SH110X, etc.)
 - Works with Arduino `String` or (planned) stack-based buffer
 - Examples included for fast integration
@@ -45,15 +45,22 @@ This library currently supports two memory handling modes:
 
 ---
 
-## ✅ Platform Compatibility
+## ✅ Platform Compatibility already tested 
 
-| Board             | Compatible | String (Heap) | Stack Buffer (Planned) |
-|------------------|------------|----------------|------------------------|
-| Arduino Uno       | ⚠️ no\* | ❌ Unreliable     | 🚧 Not yet available    |
-| Arduino Mega      | ✅ Yes     | ✅ Yes         | 🚧 Planned              |
-| NodeMCU ESP32     | ✅ Yes     | ✅ Yes         | 🚧 Planned              |
-| NodeMCU ESP8266   | ✅ Yes     | ✅ Yes         | 🚧 Planned              |
-| Bluepill STM32    | ✅ Yes     | ✅ Yes         | 🚧 Planned              |
+| Display               | Board             | Compatible |
+|-----------------------|-------------------|------------|
+| Adafruit SSD1306      | Arduino Uno       | ⚠️ no*     |
+|                       | Arduino Mega      | ✅ Yes     |
+|                       | NodeMCU ESP32     | ✅ Yes     |
+|                       | NodeMCU ESP8266   | ✅ Yes     |
+|                       | Bluepill STM32    | ✅ Yes     |
+| Adafruit SH1106G      | Arduino Uno       | ⚠️ no*     |
+|                       | Arduino Mega      | ✅ Yes     |
+|                       | NodeMCU ESP32     | ✅ Yes     |
+|                       | NodeMCU ESP8266   | ✅ Yes     |
+|                       | Bluepill STM32    | ✅ Yes     |
+
+
 
 > \* Limited by RAM when using `String`. Buffer overflow may occur if excessive input is entered.
 
@@ -98,6 +105,3 @@ All credit to the original author for the idea and initial implementation.
 ## 📄 License
 
 Apache 2.0
-
-This project uses the TaskScheduler library by Arkhipenko, which is licensed under the LGPL-2.1.
-See https://github.com/arkhipenko/TaskScheduler for details.

@@ -51,7 +51,6 @@ template <typename DisplayType>
 class VirtualKeyboard {
 
 public:
-  // TODO: Checkear esto porque en realidad cada tecla tiene su propio delay ajustado, no podria estar permitiendo esto!
 
   /*! \brief Constructor 
       \param display        Display object (e.g. SSD1306 or SH110X)
@@ -96,32 +95,63 @@ private:
   /*! \brief Draws in screen the current string in screen */
   void drawStringBuffer ( void );
 
+  /*! \brief Draws in screen the current amount of charts that buffer has
+      \details Without `\0` */
+  void drawQuantityOfChars ( void );
+
+  /*! \brief Draws in screen the current buffer is fulled  */
+  void drawBufferisFulled ( void );
+
   /*! \brief Draws in screen the vertical bar next where the string buffer is showed
       \param positionBar Means where it will be the bar (right of the position of the current char) */
-  void drawVerticalBar  ( const uint64_t positionBar );
+  void drawVerticalBar      ( const uint64_t positionBar );
 
   /*! \brief Draws in screen the page margins */
-  void drawUIRectangle   ( void );
+  void drawUIRectangle      ( void );
 
   /*! \brief Draws in screen the special options */
-  void drawUISpecialOption ( void );
+  void drawUISpecialOption  ( void );
 
   /*! \brief Draws in screen the layout */
-  void drawUILayout ( void );
+  void drawUILayout         ( void );
 
   /*! \brief Limit cursor from edges of the keyboard */
-  void cursorLimit      ( void );
+  void cursorLimit          ( void );
 
   /*! \brief Draws in screen a box to recognize where the cursor at */
-  void drawCursorBox    ( void );
+  void drawCursorBox        ( void );
   
   /*! \brief Handles the management of string */
-  void bufferManager   ( void );
+  void bufferManager        ( void );
+
+  /*! \brief Handles the management of string in Lower Case Layout */
+  void lowerCaseLettersManagement( void );
+
+  /*! \brief Handles the management of string in Upper Case Layout */
+  void upperCaseLettersManagement( void );
+
+  /*! \brief Handles the management of string in Symbols and Numbers Layout */
+  void symbolsAndNumbersManagement( void );
+
+  
+
+  /*! \brief Check if's buffer fulled or not
+      \details only works when it's limited. If it's limited, it always returns `false`
+      \return `true`  if is already fulled.
+      \return `false` if not. */
+  bool isFulled             ( void );
 
   /*! \brief object used to work with display*/
   DisplayType& display;
 
+  // Needed to know about displacement in screen
+  KeyBoard keyboard;
+
+  // Maximum characters for keyboard string
+  uintmax_t MAX_CHARACTERS; 
+
   //-------------------FLAGS---------------------
+
   // Flag to know about if it's in lowerCase mode
   bool letters      = true;
 
@@ -134,10 +164,8 @@ private:
   // Flag to know about if the process was cancelled or not
   bool cancelled    = false;
 
-  //Needed to know about displacement in screen
-  KeyBoard keyboard;
-
-  uintmax_t MAX_CHARACTERS; //Maximum characters for keyboard string
+  // Flag to know about if the buffer is limited to a maximum of bytes or not
+  bool limitedToMaximum    = false;
 
   // Manage cursor controlled by user.
   Cursor cursor; 

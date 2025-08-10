@@ -1,9 +1,8 @@
-#ifndef KEY_H
-#define KEY_H
+#pragma once
 
 #include <Arduino.h>
 
-#define DEFAULT_DELAY_KEY 200000
+#define DEFAULT_DELAY_KEY 200000U
 
 
 /**
@@ -85,5 +84,3 @@ private:
     unsigned long long delay_;
     unsigned long long lastPressTime_;
 };
-
-#endif // KEY_H

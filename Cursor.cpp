@@ -6,7 +6,6 @@ _charSizeY(characterSizeY),
 _fontSize(fontSize) {}
 
 
-//TODO: CORREWGIR ESTO, CUAL ES LA MATEMATICA DE COLUMA Y ROW PARA TENER AMBOS SET!!!
 void Cursor::setRow( const int32_t row ){
 
     y = row * ( _charSizeY * 2 - _charSizeX ) + ( _charSizeY * 3 - 1 );

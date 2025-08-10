@@ -32,3 +32,7 @@ double Key::getDelayMilliSeconds( void ) const {
 double Key::getDelayMicroSeconds( void ) const {
     return delay_;
 }
+
+
+
+#undef DEFAULT_DELAY_KEY

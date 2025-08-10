@@ -122,11 +122,9 @@ namespace PIN{
     const uint8_t SDA = SDA;
     const uint8_t SCL = SCL;
     #elif defined( ESP32 )                                                    
-    //TODO: CHECK THIS VALUES BUT REAL
     const uint8_t SDA = SDA;
     const uint8_t SCL = SCL;
     #elif defined( ESP8266 )                                                  
-    //TODO: CHECK THIS VALUES BUT REAL
     const uint8_t SDA = SDA;
     const uint8_t SCL = SCL;
     #elif defined(STM32F1) || defined(STM32F103xB)                         
