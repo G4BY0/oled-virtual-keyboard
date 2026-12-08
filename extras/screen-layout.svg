@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" role="img" aria-labelledby="t d">
+<title id="t">Screen layout of the virtual keyboard</title>
+<desc id="d">A 128 by 64 pixel screen with the text box, the character counter, the keys, the special options and the selection box highlighted.</desc>
+<rect width="1000" height="400" rx="16" fill="#0d1117"/>
+<text x="40" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#9198a1">Screen layout · 128 × 64 px</text>
+<g transform="translate(40 64)">
+  <g>
+  <rect width="512" height="256" fill="#000"/>
+  <g fill="#e6f2ff">
+    <rect x="0" y="84" width="512" height="4"/><rect x="0" y="124" width="424" height="4"/><rect x="420" y="84" width="4" height="172"/>
+    <rect x="268" y="0" width="4" height="36"/>
+  </g>
+  <g fill="#e6f2ff" font-family="'DejaVu Sans Mono','Menlo','Consolas','Courier New',monospace" font-weight="700" font-size="38.4">
+    <text x="10.0 34.0 58.0 82.0 106.0 154.0 178.0 202.0 226.0 250.0" y="28.0" text-anchor="middle">Helloworld</text>
+    <text x="10.0 34.0" y="120.0" text-anchor="middle">11</text>
+    <text x="446.0 470.0 494.0" y="128.0" text-anchor="middle">snd</text><text x="446.0 470.0 494.0" y="168.0" text-anchor="middle">ext</text><text x="446.0 470.0 494.0" y="208.0" text-anchor="middle">cap</text><text x="446.0 470.0 494.0" y="248.0" text-anchor="middle">del</text>
+    <text x="14.0 62.0 110.0 158.0 206.0 254.0 302.0 350.0 398.0" y="168.0" text-anchor="middle">abcdefghi</text>
+    <text x="14.0 62.0 110.0 158.0 206.0 254.0 302.0 350.0 398.0" y="208.0" text-anchor="middle">jklmnopqr</text>
+    <text x="14.0 62.0 110.0 158.0 206.0 254.0 302.0 350.0" y="248.0" text-anchor="middle">stuvwxyz</text>
+  </g>
+  <g stroke="#e6f2ff"><rect x="242" y="174" width="24" height="40" fill="none" stroke-width="4" /></g>
+</g>
+  <g>
+    <rect x="1" y="1" width="510" height="78" rx="3" fill="#2f81f7" fill-opacity=".16" stroke="#2f81f7" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="1" y="89" width="418" height="34" rx="3" fill="#a371f7" fill-opacity=".16" stroke="#a371f7" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="1" y="129" width="418" height="126" rx="3" fill="#3fb950" fill-opacity=".16" stroke="#3fb950" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="425" y="89" width="86" height="166" rx="3" fill="#d29922" fill-opacity=".16" stroke="#d29922" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="237" y="169" width="34" height="50" rx="3" fill="#f85149" fill-opacity=".16" stroke="#f85149" stroke-width="2" stroke-dasharray="6 4"/>
+  </g>
+</g>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+  <g transform="translate(600 86)"><rect y="-13" width="16" height="16" rx="3" fill="#2f81f7"/><text x="28" y="1" font-size="17" font-weight="700" fill="#f0f6fc">Text box</text><text x="28" y="22" font-size="14" fill="#9198a1">The text being typed: 2 lines of 21 characters.</text><text x="28" y="41" font-size="14" fill="#9198a1">Longer text scrolls and starts with “...”.</text></g>
+  <g transform="translate(600 148)"><rect y="-13" width="16" height="16" rx="3" fill="#a371f7"/><text x="28" y="1" font-size="17" font-weight="700" fill="#f0f6fc">Counter</text><text x="28" y="22" font-size="14" fill="#9198a1">Number of characters typed.</text><text x="28" y="41" font-size="14" fill="#9198a1">Shows FULL when the limit is reached.</text></g>
+  <g transform="translate(600 210)"><rect y="-13" width="16" height="16" rx="3" fill="#3fb950"/><text x="28" y="1" font-size="17" font-weight="700" fill="#f0f6fc">Keys</text><text x="28" y="22" font-size="14" fill="#9198a1">Lowercase, uppercase or numbers &amp; symbols.</text><text x="28" y="41" font-size="14" fill="#9198a1">The blank key after z is the space bar.</text></g>
+  <g transform="translate(600 272)"><rect y="-13" width="16" height="16" rx="3" fill="#d29922"/><text x="28" y="1" font-size="17" font-weight="700" fill="#f0f6fc">Options</text><text x="28" y="22" font-size="14" fill="#9198a1">snd send · ext symbols · cap uppercase</text><text x="28" y="41" font-size="14" fill="#9198a1">del delete the last character</text></g>
+  <g transform="translate(600 334)"><rect y="-13" width="16" height="16" rx="3" fill="#f85149"/><text x="28" y="1" font-size="17" font-weight="700" fill="#f0f6fc">Selection box</text><text x="28" y="22" font-size="14" fill="#9198a1">Moved with UP, DOWN, LEFT and RIGHT.</text><text x="28" y="41" font-size="14" fill="#9198a1">ENTER types the selected key.</text></g>
+</g>
+</svg>

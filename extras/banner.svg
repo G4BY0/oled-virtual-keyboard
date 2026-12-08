@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="t d">
+<title id="t">OLED Virtual Keyboard</title>
+<desc id="d">An OLED module showing the virtual keyboard, next to the library name.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#121c33"/></linearGradient>
+  <pattern id="grid" width="3.5" height="3.5" patternUnits="userSpaceOnUse"><rect width="3.5" height="3.5" fill="none" stroke="#000" stroke-opacity=".45" stroke-width=".6"/></pattern>
+</defs>
+<rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+<g>
+  <rect x="70" y="36" width="520" height="332" rx="16" fill="#1f4fa3"/>
+  <g fill="#0b1220" stroke="#8fb3e8" stroke-width="2">
+    <circle cx="96" cy="62" r="12"/><circle cx="564" cy="62" r="12"/><circle cx="96" cy="342" r="12"/><circle cx="564" cy="342" r="12"/>
+  </g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3"><rect x="262" y="52" width="16" height="16" rx="3" fill="#d4a72c"/><text x="270" y="88" text-anchor="middle">GND</text><rect x="314" y="52" width="16" height="16" rx="3" fill="#d4a72c"/><text x="322" y="88" text-anchor="middle">VCC</text><rect x="366" y="52" width="16" height="16" rx="3" fill="#d4a72c"/><text x="374" y="88" text-anchor="middle">SCL</text><rect x="418" y="52" width="16" height="16" rx="3" fill="#d4a72c"/><text x="426" y="88" text-anchor="middle">SDA</text></g>
+  <rect x="94" y="94" width="468" height="236" rx="6" fill="#05070a"/>
+  <g transform="translate(104 100)"><g>
+  <rect width="448" height="224" fill="#000"/>
+  <g fill="#e6f2ff">
+    <rect x="0" y="73.5" width="448" height="3.5"/><rect x="0" y="108.5" width="371" height="3.5"/><rect x="367.5" y="73.5" width="3.5" height="150.5"/>
+    <rect x="234.5" y="0" width="3.5" height="31.5"/>
+  </g>
+  <g fill="#e6f2ff" font-family="'DejaVu Sans Mono','Menlo','Consolas','Courier New',monospace" font-weight="700" font-size="33.6">
+    <text x="8.8 29.8 50.8 71.8 92.8 134.8 155.8 176.8 197.8 218.8" y="24.5" text-anchor="middle">Helloworld</text>
+    <text x="8.8 29.8" y="105.0" text-anchor="middle">11</text>
+    <text x="390.3 411.3 432.3" y="112.0" text-anchor="middle">snd</text><text x="390.3 411.3 432.3" y="147.0" text-anchor="middle">ext</text><text x="390.3 411.3 432.3" y="182.0" text-anchor="middle">cap</text><text x="390.3 411.3 432.3" y="217.0" text-anchor="middle">del</text>
+    <text x="12.3 54.3 96.3 138.3 180.3 222.3 264.3 306.3 348.3" y="147.0" text-anchor="middle">abcdefghi</text>
+    <text x="12.3 54.3 96.3 138.3 180.3 222.3 264.3 306.3 348.3" y="182.0" text-anchor="middle">jklmnopqr</text>
+    <text x="12.3 54.3 96.3 138.3 180.3 222.3 264.3 306.3" y="217.0" text-anchor="middle">stuvwxyz</text>
+  </g>
+  <g stroke="#e6f2ff"><rect x="211.75" y="152.25" width="21" height="35" fill="none" stroke-width="3.5" /></g>
+</g><rect width="448" height="224" fill="url(#grid)"/></g>
+</g>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+  <text x="650" y="150" font-size="52" font-weight="700" fill="#f0f6fc">OLED Virtual Keyboard</text>
+  <text x="652" y="200" font-size="24" fill="#9fb0c3">On-screen keyboard for 128×64 OLED displays,</text>
+  <text x="652" y="234" font-size="24" fill="#9fb0c3">driven by six buttons or any input you can read.</text>
+  <g font-size="18" font-weight="600" fill="#c9d1d9"><g transform="translate(650.0 282)"><rect width="100.2" height="36" rx="18" fill="#142036" stroke="#30415a"/><text x="50.1" y="24" text-anchor="middle">Arduino</text></g><g transform="translate(760.2 282)"><rect width="79.0" height="36" rx="18" fill="#142036" stroke="#30415a"/><text x="39.5" y="24" text-anchor="middle">ESP32</text></g><g transform="translate(849.2 282)"><rect width="100.2" height="36" rx="18" fill="#142036" stroke="#30415a"/><text x="50.1" y="24" text-anchor="middle">ESP8266</text></g><g transform="translate(959.4 282)"><rect width="79.0" height="36" rx="18" fill="#142036" stroke="#30415a"/><text x="39.5" y="24" text-anchor="middle">STM32</text></g><g transform="translate(1048.4 282)"><rect width="89.6" height="36" rx="18" fill="#142036" stroke="#30415a"/><text x="44.8" y="24" text-anchor="middle">RP2040</text></g></g>
+</g>
+</svg>

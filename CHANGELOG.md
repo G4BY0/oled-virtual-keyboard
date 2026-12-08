@@ -26,7 +26,10 @@ First release prepared for the Arduino Library Manager and the PlatformIO Regist
 - `library.properties` and `library.json` use the same name (`oled-virtual-keyboard`), list the example dependencies and the `Display` category.
 
 ### Added
-- GitHub Actions workflow that runs Arduino Lint and compiles the examples for AVR, ESP32 and ESP8266.
+- GitHub Actions workflow that runs Arduino Lint, checks that every file uses the same version and compiles the examples for AVR, ESP32 and ESP8266.
+- `oled-virtual-keyboard.h`, a header named after the library (same as including `VirtualKeyboard.hpp`).
+- README with installation, wiring, usage, API and troubleshooting sections, plus a banner and a screen layout diagram in `extras/`.
+- Contributing guide and issue templates for bug reports and feature requests.
 - `keywords.txt` for syntax highlighting in the Arduino IDE 1.x.
 
 ## [0.1.0] - 2025-08-10

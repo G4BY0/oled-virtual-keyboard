@@ -1,39 +1,74 @@
-<h1 align="center">OLED Virtual Keyboard</h1>
-
 <p align="center">
-  <b>A button-driven on-screen keyboard for 128×64 OLED displays.</b><br>
-  Type text on Arduino, ESP32, ESP8266, STM32 and RP2040 projects that have no touchscreen and no serial console.
+  <img src="extras/banner.svg" alt="OLED Virtual Keyboard: an on-screen keyboard for 128×64 OLED displays" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/G4BY0/oled-virtual-keyboard/actions/workflows/ci.yml"><img src="https://github.com/G4BY0/oled-virtual-keyboard/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/G4BY0/oled-virtual-keyboard/releases"><img src="https://img.shields.io/github/v/release/G4BY0/oled-virtual-keyboard?include_prereleases" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/G4BY0/oled-virtual-keyboard" alt="License: Apache-2.0"></a>
+  <a href="https://github.com/G4BY0/oled-virtual-keyboard/actions/workflows/ci.yml"><img src="https://github.com/G4BY0/oled-virtual-keyboard/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-0969da" alt="Version 0.2.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-3fb950" alt="License: Apache 2.0"></a>
+  <a href="#arduino-ide"><img src="https://img.shields.io/badge/Arduino-library-00979D?logo=arduino&amp;logoColor=white" alt="Arduino library"></a>
+  <a href="#platformio"><img src="https://img.shields.io/badge/PlatformIO-library-F5822A?logo=platformio&amp;logoColor=white" alt="PlatformIO library"></a>
 </p>
 
 <p align="center">
-  <img src="extras/demo.gif" alt="Virtual keyboard running on a 128x64 OLED in the Wokwi simulator" width="720">
+  <a href="#features">Features</a> ·
+  <a href="#compatibility">Compatibility</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#wiring">Wiring</a> ·
+  <a href="#using-the-keyboard">Usage</a> ·
+  <a href="#api-reference">API</a> ·
+  <a href="#examples">Examples</a> ·
+  <a href="#troubleshooting">Troubleshooting</a>
 </p>
 
-Wi-Fi passwords, device names, short messages: let the user type them right on the device. The keyboard is drawn on the display and controlled with six inputs (up, down, left, right, enter and back) that you read however you want: push buttons, a joystick, a rotary encoder, an I/O expander...
+---
+
+**OLED Virtual Keyboard** lets the people using your device type text (Wi-Fi credentials, names, labels, short messages) right on a 128×64 OLED display. There's no need for a touchscreen or a serial console: the keyboard is drawn on the screen and driven by six inputs (up, down, left, right, enter and back) that you read however you want.
+
+<p align="center">
+  <img src="extras/demo.gif" alt="Typing with the virtual keyboard in the Wokwi simulator" width="720">
+  <br>
+  <sub>Running in the <a href="https://wokwi.com">Wokwi</a> simulator with an SSD1306 display and six push buttons.</sub>
+</p>
 
 ## Features
 
-- Lowercase, uppercase, numbers and symbols layouts.
-- Works with the Adafruit OLED drivers (`Adafruit_SSD1306`, `Adafruit_SH1106G`) and any display class with the same methods.
-- Input-agnostic: each key is a function that returns `true` while it is pressed.
-- Debounce and auto-repeat delay configurable per key.
-- Optional maximum length, with a live character counter and a `FULL` indicator.
-- Long texts scroll, showing the end of the text with a `...` prefix.
-- One call to use it: `String text = keyboard.run();`
+- **Three layouts:** lowercase, uppercase, and numbers & symbols, plus space and delete.
+- **Any input device:** each key is a function that returns `true` while it's pressed. Use push buttons, a joystick, a rotary encoder, an I/O expander...
+- **Debounce and auto-repeat** configurable per key.
+- **Length limit** with a live character counter and a `FULL` indicator.
+- **Scrolling text box** for texts longer than the screen.
+- **Works with any OLED driver** that has the methods of the [Adafruit SSD1306](https://github.com/adafruit/Adafruit_SSD1306) and [Adafruit SH110X](https://github.com/adafruit/Adafruit_SH110X) drivers.
+- **One call to use it:** `String text = keyboard.run();`
+
+## Compatibility
+
+| Display | Driver library | Class |
+|---|---|---|
+| SSD1306 128×64 (0.96") | [Adafruit SSD1306](https://github.com/adafruit/Adafruit_SSD1306) | `Adafruit_SSD1306` |
+| SH1106 128×64 (1.3") | [Adafruit SH110X](https://github.com/adafruit/Adafruit_SH110X) | `Adafruit_SH1106G` |
+
+| Board | Tested on hardware | Compiled in CI |
+|---|:---:|:---:|
+| Arduino UNO | ⚠️ low RAM | ✅ |
+| Arduino Mega 2560 | ✅ | ✅ |
+| Arduino Leonardo | | ✅ |
+| ESP32 | ✅ | ✅ |
+| ESP8266 (NodeMCU) | ✅ | ✅ |
+| STM32F103 Blue Pill | ✅ | |
+
+The library doesn't depend on the architecture, so other boards supported by the Adafruit drivers (RP2040, SAMD, Teensy...) should work too.
 
 ## Installation
 
 ### Arduino IDE
 
-Open the Library Manager (**Tools → Manage Libraries...**), search for **oled-virtual-keyboard** and click **Install**. When the IDE asks about dependencies, choose **Install all** to get the Adafruit display drivers used by the examples.
+1. Open **Sketch → Include Library → Manage Libraries...** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>).
+2. Search for **oled-virtual-keyboard** and click **Install**.
+3. When the IDE asks about dependencies, choose **Install all** to get the Adafruit display drivers used by the examples.
 
-To install it manually, download the ZIP from the [releases page](https://github.com/G4BY0/oled-virtual-keyboard/releases) and use **Sketch → Include Library → Add .ZIP Library...**
+To install a specific version by hand, download its ZIP from the [releases](https://github.com/G4BY0/oled-virtual-keyboard/releases) page and use **Sketch → Include Library → Add .ZIP Library...**
 
 ### PlatformIO
 
@@ -45,13 +80,13 @@ platform = espressif32
 board = esp32dev
 framework = arduino
 lib_deps =
-    https://github.com/G4BY0/oled-virtual-keyboard.git
+    https://github.com/G4BY0/oled-virtual-keyboard.git#v0.2.0
     adafruit/Adafruit SSD1306
 ```
 
 ## Quick start
 
-Six push buttons wired between the pins and GND, and an SSD1306 on the I2C bus of an Arduino UNO or Nano:
+Six push buttons and an SSD1306 display on an Arduino UNO or Nano (see [Wiring](#wiring)):
 
 ```cpp
 #include <Wire.h>
@@ -100,17 +135,38 @@ void loop() {
 }
 ```
 
-The [examples](examples) are complete sketches with safe default pins for UNO, Nano, Mega, Leonardo, ESP32 (classic, C3, S3), ESP8266, STM32 Blue Pill, Raspberry Pi Pico and Seeed XIAO boards.
+Upload it, open the Serial Monitor at 115200 baud and type something on the display.
+
+## Wiring
+
+Each button goes between a pin and GND: the sketches enable the internal pull-ups, so a pressed button reads `LOW`. The display goes to the board's I2C pins and to 3V3 or 5V (most modules accept both; check yours).
+
+| Signal | UNO / Nano | Mega 2560 | ESP32 DevKit | ESP8266 NodeMCU |
+|---|:---:|:---:|:---:|:---:|
+| UP | D7 | D7 | GPIO 32 | D5 |
+| DOWN | D6 | D6 | GPIO 33 | D6 |
+| LEFT | D5 | D5 | GPIO 25 | D7 |
+| RIGHT | D4 | D4 | GPIO 26 | D3 |
+| ENTER | D3 | D3 | GPIO 27 | D4 |
+| BACK | D2 | D2 | GPIO 14 | D0 ¹ |
+| OLED SDA | A4 | D20 | GPIO 21 | D2 |
+| OLED SCL | A5 | D21 | GPIO 22 | D1 |
+
+¹ D0 (GPIO16) has no internal pull-up: add a 10 kΩ resistor from D0 to 3V3.
+
+These are the pins used by the [examples](#examples), which also have pin maps for the Leonardo, ESP32-C3, ESP32-S3, STM32 Blue Pill, Raspberry Pi Pico and Seeed XIAO boards.
 
 ## Using the keyboard
 
+<p align="center">
+  <img src="extras/screen-layout.svg" alt="Screen layout: text box, character counter, keys, special options and selection box" width="820">
+</p>
+
 | Input | Action |
 |---|---|
-| Up / Down / Left / Right | Move the selection box. It wraps around the edges. |
-| Enter | Type the selected character, or run the selected option. |
-| Back | Cancel: `run()` returns an empty `String` and `isCancelled()` returns `true`. |
-
-The column on the right has the special options:
+| <kbd>UP</kbd> <kbd>DOWN</kbd> <kbd>LEFT</kbd> <kbd>RIGHT</kbd> | Move the selection box. It wraps around the edges. |
+| <kbd>ENTER</kbd> | Type the selected character, or run the selected option. |
+| <kbd>BACK</kbd> | Cancel: `run()` returns an empty `String` and `isCancelled()` returns `true`. |
 
 | Option | Action |
 |---|---|
@@ -119,9 +175,23 @@ The column on the right has the special options:
 | `cap` | Switch between lowercase and uppercase. |
 | `del` | Delete the last character. |
 
-The last key of the bottom letters row (after `z`) is the space bar. The numbers & symbols layout has `1`–`9`, `0` and `# & % + - = / * . , ? ! ' : ; ( )`.
+| Layout | Row 1 | Row 2 | Row 3 |
+|---|---|---|---|
+| Lowercase | `a b c d e f g h i` | `j k l m n o p q r` | `s t u v w x y z ␣` |
+| Uppercase | `A B C D E F G H I` | `J K L M N O P Q R` | `S T U V W X Y Z ␣` |
+| Numbers & symbols | `1 2 3 4 5 6 7 8 9` | `0 # & % + - = / *` | `. , ? ! ' : ; ( )` |
 
-## API
+`␣` is the space bar, shown as a blank key on the display.
+
+Good to know:
+
+- `run()` blocks until the user finishes, so the rest of `loop()` waits. It calls `yield()` while waiting, so the ESP8266 and ESP32 background tasks (Wi-Fi, watchdog) keep running.
+- The layout is designed for 128×64 displays with the default 6×8 font.
+- The text is stored in an Arduino `String`. When `maxCharacters` is set, its memory is reserved before the keyboard opens.
+
+## API reference
+
+The API is in three headers: [`VirtualKeyboard.hpp`](src/VirtualKeyboard.hpp), [`KeyBoard.hpp`](src/KeyBoard/KeyBoard.hpp) and [`Key.h`](src/KeyBoard/Key.h). Include `<VirtualKeyboard.hpp>` (or `<oled-virtual-keyboard.h>`, which is the same).
 
 ### `Key`
 
@@ -132,10 +202,16 @@ Key(Key::Type type, Key::ReadFunc read, unsigned long delayUs = 200000);
 | Parameter | Description |
 |---|---|
 | `type` | Role of the key: `Key::UP`, `Key::DOWN`, `Key::LEFT`, `Key::RIGHT`, `Key::ENTER` or `Key::BACK`. |
-| `read` | `bool function()` that returns `true` while the key is pressed. Plain functions and lambdas without captures work. |
+| `read` | `bool` function that returns `true` while the key is pressed. Plain functions and lambdas without captures work. |
 | `delayUs` | Minimum time between two accepted presses, in microseconds. It works as debounce and as auto-repeat rate while the key is held. |
 
-Other methods: `bool push()`, `Key::Type getType()`, `void setDelay(unsigned long us)`, `unsigned long getDelayMicroSeconds()` and `unsigned long getDelayMilliSeconds()`.
+| Method | Description |
+|---|---|
+| `bool push()` | `true` if the key is pressed and the delay has passed since the last accepted press. |
+| `Key::Type getType() const` | Role of the key. |
+| `void setDelay(unsigned long us)` | Changes the delay, in microseconds. |
+| `unsigned long getDelayMicroSeconds() const` | The delay, in microseconds. |
+| `unsigned long getDelayMilliSeconds() const` | The delay, in milliseconds. |
 
 ### `KeyBoard`
 
@@ -143,7 +219,7 @@ Other methods: `bool push()`, `Key::Type getType()`, `void setDelay(unsigned lon
 KeyBoard(Key& up, Key& down, Key& left, Key& right, Key& enter, Key& back);
 ```
 
-Groups the six keys. The `Key` objects must stay alive while the keyboard is used (declare them as globals, like in the examples).
+Groups the six keys. It keeps references to them, so the `Key` objects must stay alive while the keyboard is used: declare them as globals, as in the examples.
 
 ### `VirtualKeyboard<DisplayType>`
 
@@ -151,48 +227,106 @@ Groups the six keys. The `Key` objects must stay alive while the keyboard is use
 VirtualKeyboard(DisplayType& display, KeyBoard& keys, uint16_t colour, size_t maxCharacters = 30);
 ```
 
-| Member | Description |
+| Parameter | Description |
 |---|---|
-| `String run()` | Shows the keyboard and waits until the user selects `snd` or presses Back. Returns the text, or an empty `String` if it was cancelled. Every call starts with an empty text. |
-| `bool isCancelled() const` | `true` if the last `run()` was cancelled with Back, or if there was not enough RAM for `maxCharacters`. |
+| `display` | The display object, for example an `Adafruit_SSD1306` or an `Adafruit_SH1106G`. |
+| `keys` | The six keys. |
+| `colour` | Drawing colour: `SSD1306_WHITE` or `SH110X_WHITE`. |
+| `maxCharacters` | Maximum length of the text. `0` means no limit (only the free RAM). |
 
-`maxCharacters` limits the length of the text. Use `0` for no limit (the text can then grow until the RAM runs out).
+| Method | Description |
+|---|---|
+| `String run()` | Shows the keyboard and waits until the user selects `snd` or presses BACK. Returns the text, or an empty `String` if it was cancelled. Every call starts with an empty text. |
+| `bool isCancelled() const` | `true` if the last `run()` was cancelled with BACK, or if there wasn't enough RAM for `maxCharacters`. |
 
-`DisplayType` must provide the methods of the Adafruit OLED drivers: `clearDisplay()`, `display()`, `setCursor()`, `setTextSize()`, `setTextColor()`, `print()` / `println()`, `drawLine()` and `drawRect()`.
+`DisplayType` can be any class with these methods, which all the Adafruit OLED drivers have: `clearDisplay()`, `display()`, `setCursor()`, `setTextSize()`, `setTextColor()`, `print()` / `println()`, `drawLine()` and `drawRect()`.
 
-## Notes
+### Other input devices
 
-- **Display size.** The layout is designed for 128×64 pixel displays with the default 6×8 font.
-- **Blocking call.** `run()` doesn't return until the user finishes, so the rest of your `loop()` waits. It calls `yield()` while waiting, so the ESP8266 and ESP32 background tasks keep running.
-- **Memory.** The text is stored in an Arduino `String`. On boards with 2 KB of RAM (UNO, Nano) the 128×64 frame buffer already takes 1 KB, so keep `maxCharacters` small.
-- **Name clashes.** Everything is in the `ovk` namespace, imported by default with `using namespace ovk;`. If another library also defines `Key` (for example the Keypad library), add `#define OVK_NO_USING_NAMESPACE` before `#include <VirtualKeyboard.hpp>` and write `ovk::Key`, `ovk::KeyBoard` and `ovk::VirtualKeyboard`.
+The read functions can use any input. For example, an analog joystick on an Arduino UNO, with its X axis on `A0`, its Y axis on `A1` and its button on pin 2, plus a back button on pin 3:
 
-## Tested hardware
+```cpp
+// Thresholds for a 10-bit ADC (0-1023). On an ESP32 (12-bit, 0-4095) use about 1200 and 2900,
+// and analog pins that exist on your board, such as GPIO 34 and 35.
+bool readLeft()  { return analogRead(A0) < 300; }
+bool readRight() { return analogRead(A0) > 700; }
+bool readUp()    { return analogRead(A1) < 300; }
+bool readDown()  { return analogRead(A1) > 700; }
+bool readEnter() { return digitalRead(2) == LOW; }
+bool readBack()  { return digitalRead(3) == LOW; }
+```
 
-| Board | SSD1306 | SH1106G |
-|---|:---:|:---:|
-| Arduino UNO | ⚠️ low RAM | ⚠️ low RAM |
-| Arduino Mega 2560 | ✅ | ✅ |
-| ESP32 (NodeMCU) | ✅ | ✅ |
-| ESP8266 (NodeMCU) | ✅ | ✅ |
-| STM32F103 Blue Pill | ✅ | ✅ |
+## Examples
 
-The UNO runs out of RAM easily: the frame buffer plus a long text don't fit. Use a small `maxCharacters` or a board with more memory.
+| Example | Description |
+|---|---|
+| [`ExampleWithSSD1306`](examples/ExampleWithSSD1306/ExampleWithSSD1306.ino) | SSD1306 128×64 over I2C and six push buttons. Prints the text to the Serial Monitor. |
+| [`ExampleWithSH1106G`](examples/ExampleWithSH1106G/ExampleWithSH1106G.ino) | The same for 1.3" SH1106 modules. |
+
+In the Arduino IDE they're under **File → Examples → oled-virtual-keyboard**. Both include the pin maps listed in [Wiring](#wiring).
+
+## Troubleshooting
+
+<details>
+<summary><b>The screen stays blank</b></summary>
+
+Check the wiring and the power. Most modules use the I2C address `0x3C`, but some use `0x3D` (`OLED_ADDRESS` in the examples). 1.3" modules usually have an SH1106 controller: use the SH1106G example.
+
+</details>
+
+<details>
+<summary><b>The screen shows noise on one side</b></summary>
+
+The display controller doesn't match the driver: an SH1106 display driven with `Adafruit_SSD1306`, or the other way around. Use the example for your controller.
+
+</details>
+
+<details>
+<summary><b>Keys don't respond, or presses happen on their own</b></summary>
+
+Each button must go between the pin and GND, and the pin must use `INPUT_PULLUP`. A floating pin causes random presses. On the ESP8266, D0 (GPIO16) has no internal pull-up: add a 10 kΩ resistor to 3V3.
+
+</details>
+
+<details>
+<summary><b>Keys repeat too fast or too slowly</b></summary>
+
+Change the delay of each `Key` (third argument of the constructor, in microseconds) or call `setDelay()`. The default is 200 ms and the examples use 250 ms.
+
+</details>
+
+<details>
+<summary><b>The Arduino UNO resets or behaves erratically</b></summary>
+
+The UNO has 2 KB of RAM and the 128×64 frame buffer takes 1 KB of it. Use a small `maxCharacters`, keep your strings in flash with `F()`, or use a board with more RAM (Mega, ESP32...).
+
+</details>
+
+<details>
+<summary><b><code>Key</code> is ambiguous or defined twice</b></summary>
+
+Another library also defines `Key`, for example [Keypad](https://github.com/Chris--A/Keypad). Add `#define OVK_NO_USING_NAMESPACE` before `#include <VirtualKeyboard.hpp>` and write `ovk::Key`, `ovk::KeyBoard` and `ovk::VirtualKeyboard`.
+
+</details>
 
 ## Roadmap
 
-- Optional fixed-size buffer instead of `String`.
-- Non-blocking API, to keep `loop()` running while the keyboard is open.
-- Configurable layouts and support for other display sizes.
+- [ ] Optional fixed-size buffer instead of `String`
+- [ ] Non-blocking API, so `loop()` keeps running while the keyboard is open
+- [ ] Custom layouts and other display sizes
 
 ## Contributing
 
-Bug reports, ideas and pull requests are welcome in the [issues](https://github.com/G4BY0/oled-virtual-keyboard/issues). Every push is checked with Arduino Lint and the examples are compiled for AVR, ESP32 and ESP8266. See the [changelog](CHANGELOG.md) for the history of changes.
+Bug reports, ideas and pull requests are welcome. Read the [contributing guide](CONTRIBUTING.md), then [report a bug](https://github.com/G4BY0/oled-virtual-keyboard/issues/new?template=bug_report.yml) or [request a feature](https://github.com/G4BY0/oled-virtual-keyboard/issues/new?template=feature_request.yml). Every push runs Arduino Lint and compiles the examples for AVR, ESP32 and ESP8266, and every release is listed in the [changelog](CHANGELOG.md).
 
 ## Credits
 
-Based on a simplified and adapted part of [mebowfen_arduino_creations](https://github.com/mebowfen/mebowfen_arduino_creations) by **mebowfen**. Only the button-controlled virtual keyboard logic was used, restructured into a reusable library. All credit to the original author for the idea and the first implementation.
+- Based on the button-controlled keyboard from [mebowfen_arduino_creations](https://github.com/mebowfen/mebowfen_arduino_creations) by **mebowfen**, restructured into a reusable library. All credit to the original author for the idea and the first implementation.
+- Drawing goes through the [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library) based display drivers.
+- The demo was recorded in the [Wokwi](https://wokwi.com) simulator.
 
 ## License
 
 Released under the [Apache License 2.0](LICENSE).
+
+<p align="center"><sub>Made by <a href="https://github.com/G4BY0">G4BY0</a></sub></p>

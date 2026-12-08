@@ -1,0 +1,49 @@
+name: Bug report
+description: Something doesn't work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a bug. The more details, the faster it can be fixed.
+  - type: input
+    id: version
+    attributes:
+      label: Library version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Board and Arduino core version
+      placeholder: "ESP32 DevKit, esp32 core 3.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: display
+    attributes:
+      label: Display
+      options:
+        - SSD1306 (Adafruit_SSD1306)
+        - SH1106 (Adafruit_SH1106G)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: sketch
+    attributes:
+      label: Minimal sketch
+      description: The smallest sketch that shows the problem.
+      render: cpp
+  - type: textarea
+    id: output
+    attributes:
+      label: Compiler output or Serial Monitor log
+      render: text

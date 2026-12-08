@@ -16,6 +16,24 @@ jobs:
         with:
           library-manager: submit # Change to "update" once the library is in the Library Manager
 
+  versions:
+    name: Version check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that every file uses the same version
+        run: |
+          version=$(sed -n 's/^version=//p' library.properties | tr -d '\r')
+          echo "library.properties: $version"
+          status=0
+          [ "$(jq -r .version library.json)" = "$version" ] || { echo "::error file=library.json::version is not $version"; status=1; }
+          grep -qF "badge/version-$version-" README.md || { echo "::error file=README.md::the version badge is not $version"; status=1; }
+          grep -qF "oled-virtual-keyboard.git#v$version" README.md || { echo "::error file=README.md::the PlatformIO example doesn't use v$version"; status=1; }
+          grep -qE "^PROJECT_NUMBER +=[[:space:]]*$version[[:space:]]*$" Doxyfile || { echo "::error file=Doxyfile::PROJECT_NUMBER is not $version"; status=1; }
+          grep -qF "## [$version]" CHANGELOG.md || { echo "::error file=CHANGELOG.md::there is no section for $version"; status=1; }
+          exit $status
+
   compile:
     name: Compile examples (${{ matrix.board.fqbn }})
     runs-on: ubuntu-latest
