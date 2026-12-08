@@ -1,9 +1,13 @@
 {
-  "name": "Virtual_Keyboard",
-  "version": "0.1.0",
-  "description": "A virtual keyboard interface for OLED and user managed-buttons.",
-  "keywords": ["keyboard", "oled", "interface", "ui"],
+  "name": "oled-virtual-keyboard",
+  "version": "0.2.0",
+  "description": "Button-driven on-screen keyboard for 128x64 OLED displays (SSD1306, SH1106 and other Adafruit OLED drivers). Type text with six inputs: up, down, left, right, enter and back.",
+  "keywords": ["keyboard", "virtual-keyboard", "on-screen-keyboard", "oled", "ssd1306", "sh1106", "adafruit-gfx", "text-input", "buttons", "ui"],
   "homepage": "https://github.com/G4BY0/oled-virtual-keyboard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/G4BY0/oled-virtual-keyboard.git"
+  },
   "authors": [
     {
       "name": "G4BY0",
@@ -12,12 +16,17 @@
       "maintainer": true
     }
   ],
-  "license": "MIT",
-  "frameworks": ["arduino"],
-  "platforms": ["atmelavr", "atmelmegaavr", "espressif8266", "espressif32", "ststm32", "raspberrypi"],
-  "examples": "examples/*/*.ino",
+  "license": "Apache-2.0",
+  "frameworks": "arduino",
+  "platforms": "*",
   "headers": "VirtualKeyboard.hpp",
-  "build": {
-    "srcFilter": "+<*>"
+  "examples": "examples/*/*.ino",
+  "export": {
+    "exclude": [
+      ".github",
+      "extras",
+      "docs",
+      "Doxyfile"
+    ]
   }
 }

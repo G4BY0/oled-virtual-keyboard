@@ -1,0 +1,24 @@
+#######################################
+# Syntax Coloring Map For oled-virtual-keyboard
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+VirtualKeyboard	KEYWORD1
+KeyBoard	KEYWORD1
+Key	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+run	KEYWORD2
+isCancelled	KEYWORD2
+isPressed	KEYWORD2
+push	KEYWORD2
+getType	KEYWORD2
+setDelay	KEYWORD2
+getDelayMilliSeconds	KEYWORD2
+getDelayMicroSeconds	KEYWORD2

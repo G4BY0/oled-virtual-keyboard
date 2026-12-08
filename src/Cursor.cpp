@@ -1,6 +1,14 @@
-#include <Cursor.h>
+// oled-virtual-keyboard - https://github.com/G4BY0/oled-virtual-keyboard
+// SPDX-License-Identifier: Apache-2.0
+
+#include "Cursor.h"
+
+namespace ovk {
+namespace detail {
 
 Cursor::Cursor( const uint16_t characterSizeX, const uint16_t characterSizeY, const uint16_t fontSize ) :
+x(0),
+y(0),
 _charSizeX(characterSizeX),
 _charSizeY(characterSizeY),
 _fontSize(fontSize) {}
@@ -16,7 +24,6 @@ void Cursor::setColumn( const int32_t column ){
 
     x = column * static_cast< int32_t >( _charSizeX * 2 );
 
-    
 }
 
 
@@ -25,7 +32,6 @@ void Cursor::setCharSizeY ( const int32_t charSizeY ){
     this->_charSizeY = charSizeY;
 
 }
-
 
 
 void Cursor::setCharSizeX ( const int32_t charSizeX ){
@@ -74,4 +80,5 @@ int32_t Cursor::getFontSize ( void ) const {
 
 }
 
-
+} // namespace detail
+} // namespace ovk

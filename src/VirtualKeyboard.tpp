@@ -1,43 +1,31 @@
-//Copyright Grupo 11, Inc. All Rights Reserved.
-/***********************************************
- * * * * * * * * * * * * * * * * * * * * * * * *
- * \file
- * Writter (escritor de strings)
- * usa los botones como perisfericos
- * Permiten: Mayusculas, Minusculas y signos (EL ESPACIO SE MUESTRA ASI -> ' ' Y EN REALIDAD SE ALMACENA COMO '_')
- * 
- * * * * * * * * * * * * * * * * * * * * * * * *
-***********************************************/
-#include "VirtualKeyboard.hpp"
+// oled-virtual-keyboard - https://github.com/G4BY0/oled-virtual-keyboard
+// SPDX-License-Identifier: Apache-2.0
+//
+// Implementation of the VirtualKeyboard class template.
+// This file is included at the end of VirtualKeyboard.hpp: don't include it directly.
+
+namespace ovk {
 
 template <typename DisplayType>
 VirtualKeyboard<DisplayType>::VirtualKeyboard(DisplayType &display,
                                               KeyBoard &_keyboard,
                                               const uint16_t enabledColour,
-                                              const uintmax_t MAX_CHARACTERS) : display(display), keyboard(_keyboard), MAX_CHARACTERS(MAX_CHARACTERS), 
-                                                                                limitedToMaximum(MAX_CHARACTERS != 0),
-                                                                                cursor(DEFAULT_CHARACTER_SIZE_X, DEFAULT_CHARACTER_SIZE_Y, DEFAULT_CHARACTER_SCALE),
-                                                                                amountOfPixels(DEFAULT_CHARACTER_SIZE_X * 2,                             // PIXELS_ONE_COLUMN
-                                                                                               DEFAULT_CHARACTER_SIZE_Y + DEFAULT_CHARACTER_SIZE_X / 3), // PIXELS_ONE_ROW
-                                                                                characterPrintableSettings(DEFAULT_CHARACTER_SIZE_X, DEFAULT_CHARACTER_SIZE_Y,
-                                                                                                           DEFAULT_CHARACTER_SCALE, enabledColour)
-                                                                                
+                                              const size_t maxCharacters) : display(display), keyboard(_keyboard), maxCharacters_(maxCharacters),
+                                                                            limitedToMaximum(maxCharacters != 0),
+                                                                            cursor(detail::kCharWidth, detail::kCharHeight, detail::kTextScale),
+                                                                            amountOfPixels(detail::kCharWidth * 2,                             // PIXELS_ONE_COLUMN
+                                                                                           detail::kCharHeight + detail::kCharWidth / 3),      // PIXELS_ONE_ROW
+                                                                            characterPrintableSettings(detail::kCharWidth, detail::kCharHeight,
+                                                                                                       detail::kTextScale, enabledColour)
 {
 
+  // Reserve the text buffer early to reduce heap fragmentation.
+  // `init()` checks it again before every `run()`.
   if (limitedToMaximum)
   {
-
-    if (!string.reserve(MAX_CHARACTERS))
-    {
-
-      Serial.println("String not allocated successfully! ");
-      cancelled = CANCELLED; // Finishing right now
-    }
+    string.reserve(maxCharacters_);
   }
 }
-
-template <typename T>
-VirtualKeyboard<T>::~VirtualKeyboard() {}
 
 template <typename T>
 bool VirtualKeyboard<T>::handlerKeys(void)
@@ -51,7 +39,7 @@ bool VirtualKeyboard<T>::handlerKeys(void)
   {
 
     y -= amountOfPixels.PIXELS_ONE_ROW;
-    return PRESSED;
+    return true;
 
   } // UP
 
@@ -59,7 +47,7 @@ bool VirtualKeyboard<T>::handlerKeys(void)
   {
 
     y += amountOfPixels.PIXELS_ONE_ROW;
-    return PRESSED;
+    return true;
 
   } // DOWN
 
@@ -67,7 +55,7 @@ bool VirtualKeyboard<T>::handlerKeys(void)
   {
 
     x -= amountOfPixels.PIXELS_ONE_COLUMN;
-    return PRESSED;
+    return true;
 
   } // LEFT
 
@@ -75,32 +63,32 @@ bool VirtualKeyboard<T>::handlerKeys(void)
   {
 
     x += amountOfPixels.PIXELS_ONE_COLUMN;
-    return PRESSED;
+    return true;
 
   } // RIGHT
 
   if (keyboard.isPressed(keyboard.ENTER))
   {
 
-    select = PRESSED;
-    return PRESSED;
+    select = true;
+    return true;
 
   } // ENTER
 
   if (keyboard.isPressed(keyboard.BACK))
   {
 
-    finishProcess = FINISHED; // Means that the user wants to quit from `Virtual_Keyboard`
-    cancelled = CANCELLED;    // Finishing right now
-    return PRESSED;
+    finishProcess = true; // Means that the user wants to quit from `Virtual_Keyboard`
+    cancelled = true;    // Finishing right now
+    return true;
 
   } // BACK
 
-  return NOT_PRESSED; // No one was activated
+  return false; // No one was activated
 }
 
 template <typename T>
-bool VirtualKeyboard<T>::isCancelled(void)
+bool VirtualKeyboard<T>::isCancelled(void) const
 {
 
   return cancelled;
@@ -199,25 +187,25 @@ void VirtualKeyboard<T>::cursorLimit(void)
   // Horizontal limits:
   if (column < 0)
   { // Cursor goes to the final of the sentence
-    cursor.setColumn(MAX_COLUMNS);
+    cursor.setColumn(detail::kMaxColumns);
   }
-  if (column > MAX_COLUMNS)
+  if (column > detail::kMaxColumns)
   { // Cursor goes to the beggining of the sentence
     cursor.setColumn(0);
   }
 
   // Vertical limits:
-  if (column == MAX_COLUMNS)
+  if (column == detail::kMaxColumns)
   { // only if cursor stays in special options. This options are in the last column
 
     // Going Up limit:
     if (row < 0)
     {
-      cursor.setRow(MAX_ROWS - 1);
+      cursor.setRow(detail::kMaxRows - 1);
     }
 
     // Going Down limit:
-    if (row > MAX_ROWS - 1)
+    if (row > detail::kMaxRows - 1)
     {
       cursor.setRow(0);
     }
@@ -229,11 +217,11 @@ void VirtualKeyboard<T>::cursorLimit(void)
     // Going Up limit:
     if (row < 1)
     {
-      cursor.setRow(MAX_ROWS - 1);
+      cursor.setRow(detail::kMaxRows - 1);
     }
 
     // Going Down limit:
-    if (row > MAX_ROWS - 1)
+    if (row > detail::kMaxRows - 1)
     {
       cursor.setRow(1);
     }
@@ -261,14 +249,14 @@ void VirtualKeyboard<T>::drawCursorBox(void)
 
   box.height = charSizeY + charSizeX / 2;
 
-  if (column == MAX_COLUMNS)
+  if (column == detail::kMaxColumns)
   { // The cursor is in the last column (special options)
     box.width = charSizeX * 3 + (charSizeX / 2);
   }
   else if (row == 0)
   { // The cursor is on the current string writting (Need to skip a row because the keyboard has character counter)
 
-    box.width = (MAX_CHAR_TO_SHOW_PER_ROW * 2) * charSizeX;
+    box.width = (detail::kCharsPerRow * 2) * charSizeX;
   }
   else
   { // The cursor is in the layout (not special options, in the layout)
@@ -287,7 +275,7 @@ bool VirtualKeyboard<T>::isFulled()
   if (limitedToMaximum)
   {
 
-    return (MAX_CHARACTERS <= stringLength ? true : false);
+    return (maxCharacters_ <= stringLength ? true : false);
   }
 
   return false;
@@ -357,7 +345,7 @@ void VirtualKeyboard<T>::lowerCaseLettersManagement(void)
         return;
 
       if (!string.concat(static_cast<char>('a' + asciiDisplacement))) // It means that was not correctly allocated that char
-        cancelled = CANCELLED;                                        // Finishing right now
+        cancelled = true;                                        // Finishing right now
     }
 
     break;
@@ -376,7 +364,7 @@ void VirtualKeyboard<T>::lowerCaseLettersManagement(void)
         return;
 
       if (!string.concat(static_cast<char>('j' + asciiDisplacement))) // It means that was not correctly allocated that char
-        cancelled = CANCELLED;                                        // Finishing right now
+        cancelled = true;                                        // Finishing right now
     }
 
     break;
@@ -399,7 +387,7 @@ void VirtualKeyboard<T>::lowerCaseLettersManagement(void)
     else
     {
       if (!string.concat(static_cast<char>('s' + asciiDisplacement))) // It means that was not correctly allocated that char
-        cancelled = CANCELLED;                                        // Finishing right now
+        cancelled = true;                                        // Finishing right now
     }
 
     break;
@@ -439,7 +427,7 @@ void VirtualKeyboard<T>::upperCaseLettersManagement(void)
         return;
 
       if (!string.concat(static_cast<char>('A' + asciiDisplacement))) // It means that was not correctly allocated that char
-        cancelled = CANCELLED;                                        // Finishing right now
+        cancelled = true;                                        // Finishing right now
     }
 
     break;
@@ -458,7 +446,7 @@ void VirtualKeyboard<T>::upperCaseLettersManagement(void)
         return;
 
       if (!string.concat(static_cast<char>('J' + asciiDisplacement))) // It means that was not correctly allocated that char
-        cancelled = CANCELLED;                                        // Finishing right now
+        cancelled = true;                                        // Finishing right now
     }
 
     break;
@@ -481,7 +469,7 @@ void VirtualKeyboard<T>::upperCaseLettersManagement(void)
     else
     {
       if (!string.concat(static_cast<char>('S' + asciiDisplacement))) // It means that was not correctly allocated that char
-        cancelled = CANCELLED;                                        // Finishing right now
+        cancelled = true;                                        // Finishing right now
     }
 
     break;
@@ -516,7 +504,7 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
           if ( isFulled() ) return;
 
           if (! string.concat( static_cast<char>( '1' + asciiDisplacement ) ) ) // It means that was not correctly allocated that char
-            cancelled = CANCELLED;
+            cancelled = true;
         }
           
       break;
@@ -527,15 +515,15 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
         if ( isFulled() ) return;
 
         switch ( column ) { // if someone fails doing concat, then it means that was an error
-          case 0: if( !string.concat( 0 ) ) cancelled = CANCELLED; break;
-          case 1: if( !string.concat('#') ) cancelled = CANCELLED; break;
-          case 2: if( !string.concat('&') ) cancelled = CANCELLED; break;
-          case 3: if( !string.concat('%') ) cancelled = CANCELLED; break;
-          case 4: if( !string.concat('+') ) cancelled = CANCELLED; break;
-          case 5: if( !string.concat('-') ) cancelled = CANCELLED; break;
-          case 6: if( !string.concat('=') ) cancelled = CANCELLED; break;
-          case 7: if( !string.concat('/') ) cancelled = CANCELLED; break;
-          case 8: if( !string.concat('*') ) cancelled = CANCELLED; break;
+          case 0: if( !string.concat('0') ) cancelled = true; break;
+          case 1: if( !string.concat('#') ) cancelled = true; break;
+          case 2: if( !string.concat('&') ) cancelled = true; break;
+          case 3: if( !string.concat('%') ) cancelled = true; break;
+          case 4: if( !string.concat('+') ) cancelled = true; break;
+          case 5: if( !string.concat('-') ) cancelled = true; break;
+          case 6: if( !string.concat('=') ) cancelled = true; break;
+          case 7: if( !string.concat('/') ) cancelled = true; break;
+          case 8: if( !string.concat('*') ) cancelled = true; break;
 
           case 9: break;    // LAYOUT: None because it can't be UpperCase in symbols.
 
@@ -558,7 +546,7 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
             if ( isFulled() ) return;
 
             if (!string.concat('.'))
-              cancelled = CANCELLED;
+              cancelled = true;
           break;
 
           case 1:
@@ -567,7 +555,7 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
             if ( isFulled() ) return;
 
             if (!string.concat(','))
-              cancelled = CANCELLED;
+              cancelled = true;
             
           break;
 
@@ -577,7 +565,7 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
             if ( isFulled() ) return;
 
             if (!string.concat('?'))
-              cancelled = CANCELLED;
+              cancelled = true;
 
           break;
 
@@ -587,7 +575,7 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
             if ( isFulled() ) return;
           
             if (!string.concat('!'))
-              cancelled = CANCELLED;
+              cancelled = true;
           break;
 
           case 4:
@@ -596,7 +584,7 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
             if ( isFulled() ) return;
           
             if (!string.concat('\''))
-              cancelled = CANCELLED;
+              cancelled = true;
 
           break;
 
@@ -606,7 +594,7 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
             if ( isFulled() ) return;
 
             if (!string.concat(':'))
-              cancelled = CANCELLED;
+              cancelled = true;
 
           break;
           case 6:
@@ -616,7 +604,7 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
           
 
             if (!string.concat(';'))
-              cancelled = CANCELLED;
+              cancelled = true;
 
           break;
 
@@ -626,7 +614,7 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
             if ( isFulled() ) return;
 
             if (!string.concat('('))
-              cancelled = CANCELLED;
+              cancelled = true;
               
           break;
 
@@ -636,7 +624,7 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
             if ( isFulled() ) return;
           
             if (!string.concat(')'))
-              cancelled = CANCELLED;
+              cancelled = true;
 
           break;
 
@@ -650,7 +638,7 @@ void VirtualKeyboard<T>::symbolsAndNumbersManagement( void ){
 }
 
 template <typename T>
-void VirtualKeyboard<T>::drawVerticalBar(const uint64_t positionBar) {
+void VirtualKeyboard<T>::drawVerticalBar(const size_t positionBar) {
 
   // Working with vertical bar
   auto &x = verticalBarCoordinates.x;
@@ -662,23 +650,23 @@ void VirtualKeyboard<T>::drawVerticalBar(const uint64_t positionBar) {
   const auto colourForWriting = characterPrintableSettings.ENABLED_COLOUR;
 
   // length of string
-  const auto stringLength = string.length();
+  const auto stringLength = positionBar;
 
   uint32_t pixelsforBar =
       charSizeY; // how many pixels are busy for a vertical Bar
 
   // Set up for Writing in first row (`<` and not `<=` because the user need to
   // know that the next character will be written in the next row)
-  if (stringLength < MAX_CHAR_TO_SHOW_PER_ROW) {
+  if (stringLength < detail::kCharsPerRow) {
 
     x = (stringLength * charSizeX) + 1;
 
     y = 0; // Lower `y` coordinate pixel to draw the beggining of vertical bar
   }
   // Set up for Writing in second row
-  else if (stringLength < MAX_CHAR_TO_SHOW_PER_ROW * 2) {
+  else if (stringLength < detail::kCharsPerRow * 2) {
 
-    x = charSizeX * (string.length() - MAX_CHAR_TO_SHOW_PER_ROW) + 1;
+    x = charSizeX * (string.length() - detail::kCharsPerRow) + 1;
 
     y = pixelsforBar + charSizeY; // Lower `y` coordinate pixel to draw the
                                   // beggining of vertical bar
@@ -687,7 +675,7 @@ void VirtualKeyboard<T>::drawVerticalBar(const uint64_t positionBar) {
   else {
 
     // Limit of coordenates for vertical Bar
-    const uint16_t maxPositionBar = MAX_CHAR_TO_SHOW_PER_ROW;
+    const uint16_t maxPositionBar = detail::kCharsPerRow;
 
     x = charSizeX * maxPositionBar;
 
@@ -725,6 +713,11 @@ template <typename T> void VirtualKeyboard<T>::init(void) {
 
   // Get a reset buffer.
   string.remove(0);
+
+  // Make sure the whole text fits in RAM before starting.
+  if (limitedToMaximum && !string.reserve(maxCharacters_)) {
+    cancelled = true; // Not enough memory: `run()` returns an empty text
+  }
 }
 
 template <typename T> void VirtualKeyboard<T>::drawStringBuffer(void) {
@@ -738,10 +731,10 @@ template <typename T> void VirtualKeyboard<T>::drawStringBuffer(void) {
   display.setCursor(0, 0);
 
   if (stringLength <
-      MAX_CHAR_TO_SHOW_PER_ROW) { // Draws up to first completed row
+      detail::kCharsPerRow) { // Draws up to first completed row
 
     showString = string;
-  } else if (stringLength < MAX_CHAR_TO_SHOW_PER_ROW * 2) { // string unlocks to write in second row.
+  } else if (stringLength < detail::kCharsPerRow * 2) { // string unlocks to write in second row.
 
     showString = string;
   } else { // Draws last chars of string with `...` appended in the string
@@ -750,7 +743,7 @@ template <typename T> void VirtualKeyboard<T>::drawStringBuffer(void) {
     // Used for substraction face right down this lines
     const auto finalCharPosition = stringLength;
     const auto initialCharPosition =
-        stringLength - MAX_CHAR_TO_SHOW_PER_ROW * 2;
+        stringLength - detail::kCharsPerRow * 2;
 
     // First, substract from buffer
     showString = string.substring(initialCharPosition, finalCharPosition);
@@ -808,29 +801,26 @@ template <typename T> String VirtualKeyboard<T>::run(void) {
 
   init();
 
-  do { // FIXME: I dont know why if only execute one `handlerFrame()` dont work
-       // propertly `ENTER` key. then with `2` works
+  // Finished when the `BACK` key is pressed, an error happened or the `snd`
+  // option is selected
+  while (!(finishProcess || cancelled)) {
 
     handlerFrame(); // Draws a new frame
 
-    while (!handlerKeys())
-      ; // Waits for input information of keys.
+    while (!handlerKeys()) { // Waits for input information of keys.
+      yield();               // Keeps the ESP8266/ESP32 watchdogs and background tasks running
+    }
 
     bufferManager(); // Handles the string (only working when `ENTER` was
                      // pressed)
-
-  } while (
-      !(finishProcess || cancelled)); // Finished when `BACK` key, an error
-                                      // happened or `snd` option are selected
+  }
 
   // Wait a period of time. Because when it's finished, it needs to wait for
   // debounce time of Enter key
-  [&]() {
-    const auto timeStamp =
-        micros(); // Needs to be the same type and resolution of `millis()`
-    while (micros() - timeStamp <= keyboard.ENTER.getDelayMicroSeconds())
-      ; // Wait the period of time mentioned
-  }();
+  const unsigned long timeStamp = micros(); // Same type and resolution as `micros()`
+  while (micros() - timeStamp <= keyboard.ENTER.getDelayMicroSeconds()) {
+    yield();
+  }
 
   // Means that `BACK` key was pressed or an error happened
   if (cancelled) {
@@ -843,11 +833,4 @@ template <typename T> String VirtualKeyboard<T>::run(void) {
   return string;
 }
 
-#undef PRESSED
-#undef NOT_PRESSED
-#undef DEFAULT_MAXIMUM_CHARACTERS
-#undef DELAY_TASKING_KEYBOARD
-#undef DELAY_TASKING_FRAME
-#undef DEFAULT_CHARACTER_SIZE_X
-#undef DEFAULT_CHARACTER_SIZE_Y
-#undef MAX_CHAR_TO_SHOW_PER_ROW
+} // namespace ovk

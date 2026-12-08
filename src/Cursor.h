@@ -1,12 +1,17 @@
-#ifndef CURSOR_VIRTUAL_KEYBOARD_H
-#define CURSOR_VIRTUAL_KEYBOARD_H
+// oled-virtual-keyboard - https://github.com/G4BY0/oled-virtual-keyboard
+// SPDX-License-Identifier: Apache-2.0
+
+#ifndef OVK_CURSOR_H
+#define OVK_CURSOR_H
 
 #include <stdint.h>
-#include <math.h>
 
-class Cursor{   
+namespace ovk {
+namespace detail {
 
-
+/*! \brief Position of the selection box, in pixels. Converts between pixels and keyboard rows/columns.
+    \note Internal to the library. */
+class Cursor{
 
 public:
 
@@ -29,7 +34,6 @@ public:
 
 private:
 
-
     uint32_t _charSizeX;                // Number of pixels in `axis of abscissas` used to screen a character
     uint32_t _charSizeY;                // Number of pixels in `axis of ordinates` used to screen a character
     uint32_t _fontSize;                 // Multiplier of characters size
@@ -39,4 +43,7 @@ private:
 
 };
 
-#endif // CURSOR_VIRTUAL_KEYBOARD_H
+} // namespace detail
+} // namespace ovk
+
+#endif // OVK_CURSOR_H
