@@ -12,9 +12,27 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Arduino Lint checks a new library with "submit" and a library that is already
+      # in the Library Manager with "update". Pick the mode from the official index.
+      - name: Check whether the library is in the Library Manager
+        id: index
+        run: |
+          name=$(sed -n 's/^name=//p' library.properties | tr -d '\r')
+          index="$RUNNER_TEMP/library_index.json.gz"
+          if ! curl -sfL --retry 3 -o "$index" https://downloads.arduino.cc/libraries/library_index.json.gz; then
+            echo "::warning::Couldn't download the Library Manager index, skipping its checks"
+            mode=false
+          elif gunzip -c "$index" | jq -e --arg name "$name" 'any(.libraries[]; .name == $name)' > /dev/null; then
+            mode=update
+          else
+            mode=submit
+          fi
+          echo "Library Manager mode: $mode"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
       - uses: arduino/arduino-lint-action@v3
         with:
-          library-manager: submit # Change to "update" once the library is in the Library Manager
+          library-manager: ${{ steps.index.outputs.mode }}
 
   versions:
     name: Version check

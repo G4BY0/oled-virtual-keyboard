@@ -3,7 +3,7 @@
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.2.0] - Unreleased
+## [0.2.0] - 2026-12-08
 
 First release prepared for the Arduino Library Manager and the PlatformIO Registry.
 
@@ -26,7 +26,7 @@ First release prepared for the Arduino Library Manager and the PlatformIO Regist
 - `library.properties` and `library.json` use the same name (`oled-virtual-keyboard`), list the example dependencies and the `Display` category.
 
 ### Added
-- GitHub Actions workflow that runs Arduino Lint, checks that every file uses the same version and compiles the examples for AVR, ESP32 and ESP8266.
+- GitHub Actions workflow that runs Arduino Lint (in `submit` or `update` mode, depending on whether the library is already in the Library Manager), checks that every file uses the same version and compiles the examples for AVR, ESP32 and ESP8266.
 - `oled-virtual-keyboard.h`, a header named after the library (same as including `VirtualKeyboard.hpp`).
 - README with installation, wiring, usage, API and troubleshooting sections, plus a banner and a screen layout diagram in `extras/`.
 - Contributing guide and issue templates for bug reports and feature requests.
@@ -36,5 +36,5 @@ First release prepared for the Arduino Library Manager and the PlatformIO Regist
 
 - First version.
 
-[0.2.0]: https://github.com/G4BY0/oled-virtual-keyboard/compare/v0.1.0...HEAD
+[0.2.0]: https://github.com/G4BY0/oled-virtual-keyboard/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/G4BY0/oled-virtual-keyboard/releases/tag/v0.1.0
