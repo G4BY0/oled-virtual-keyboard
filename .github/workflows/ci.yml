@@ -46,8 +46,7 @@ jobs:
           echo "library.properties: $version"
           status=0
           [ "$(jq -r .version library.json)" = "$version" ] || { echo "::error file=library.json::version is not $version"; status=1; }
-          grep -qF "badge/version-$version-" README.md || { echo "::error file=README.md::the version badge is not $version"; status=1; }
-          grep -qF "oled-virtual-keyboard.git#v$version" README.md || { echo "::error file=README.md::the PlatformIO example doesn't use v$version"; status=1; }
+          grep -qF "g4by0/oled-virtual-keyboard@^$version" README.md || { echo "::error file=README.md::the PlatformIO lib_deps example doesn't use ^$version"; status=1; }
           grep -qE "^PROJECT_NUMBER +=[[:space:]]*$version[[:space:]]*$" Doxyfile || { echo "::error file=Doxyfile::PROJECT_NUMBER is not $version"; status=1; }
           grep -qF "## [$version]" CHANGELOG.md || { echo "::error file=CHANGELOG.md::there is no section for $version"; status=1; }
           exit $status

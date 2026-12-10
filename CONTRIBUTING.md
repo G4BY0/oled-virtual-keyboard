@@ -27,9 +27,9 @@ Every push and pull request runs the [CI workflow](.github/workflows/ci.yml): Ar
 
 1. Update the version in all these places (the CI fails if they don't match):
    - `version` in `library.properties` and `library.json`,
-   - the version badge and the PlatformIO `#vX.Y.Z` in `README.md`,
+   - the PlatformIO `lib_deps` example (`g4by0/oled-virtual-keyboard@^X.Y.Z`) in `README.md`,
    - `PROJECT_NUMBER` in `Doxyfile`,
    - a new `## [X.Y.Z]` section in `CHANGELOG.md`.
 2. Merge into `main`, create the tag `vX.Y.Z` and publish a GitHub release with the changelog notes.
-3. The Arduino Library Manager picks up the new tag automatically, usually within a day.
-4. For the PlatformIO Registry, run `pio pkg publish` from the repository folder.
+3. The Arduino Library Manager picks up the new tag automatically, usually within a day, and the PlatformIO Registry imports it from there. The version badges in the README update by themselves.
+4. If the PlatformIO Registry doesn't get the new version, publish it by hand with `pio pkg publish` from the repository folder.

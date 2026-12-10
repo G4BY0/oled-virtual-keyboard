@@ -4,10 +4,9 @@
 
 <p align="center">
   <a href="https://github.com/G4BY0/oled-virtual-keyboard/actions/workflows/ci.yml"><img src="https://github.com/G4BY0/oled-virtual-keyboard/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-0969da" alt="Version 0.2.0"></a>
+  <a href="https://www.ardu-badge.com/oled-virtual-keyboard"><img src="https://www.ardu-badge.com/badge/oled-virtual-keyboard.svg" alt="Arduino Library Manager version"></a>
+  <a href="https://registry.platformio.org/libraries/g4by0/oled-virtual-keyboard"><img src="https://badges.registry.platformio.org/packages/g4by0/library/oled-virtual-keyboard.svg" alt="PlatformIO Registry version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-3fb950" alt="License: Apache 2.0"></a>
-  <a href="#arduino-ide"><img src="https://img.shields.io/badge/Arduino-library-00979D?logo=arduino&amp;logoColor=white" alt="Arduino library"></a>
-  <a href="#platformio"><img src="https://img.shields.io/badge/PlatformIO-library-F5822A?logo=platformio&amp;logoColor=white" alt="PlatformIO library"></a>
 </p>
 
 <p align="center">
@@ -72,7 +71,7 @@ To install a specific version by hand, download its ZIP from the [releases](http
 
 ### PlatformIO
 
-Add the library and your display driver to `platformio.ini`:
+The library is in the [PlatformIO Registry](https://registry.platformio.org/libraries/g4by0/oled-virtual-keyboard). Add it to `platformio.ini` together with your display driver:
 
 ```ini
 [env:esp32dev]
@@ -80,9 +79,11 @@ platform = espressif32
 board = esp32dev
 framework = arduino
 lib_deps =
-    https://github.com/G4BY0/oled-virtual-keyboard.git#v0.2.0
+    g4by0/oled-virtual-keyboard@^0.2.0
     adafruit/Adafruit SSD1306
 ```
+
+You can also search for it in **PIO Home → Libraries**. To use the latest code from GitHub instead of a release, replace the first line of `lib_deps` with `https://github.com/G4BY0/oled-virtual-keyboard.git`.
 
 ## Quick start
 
